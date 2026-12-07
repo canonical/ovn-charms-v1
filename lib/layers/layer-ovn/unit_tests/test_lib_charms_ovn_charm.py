@@ -2883,6 +2883,18 @@ class TestDOCAOVNChassisCharm(Helper):
         self.assertEqual(self.target.custom_assess_status_last_check(),
                          (None, None))
 
+    def test_custom_assess_status_last_check_doca_preinstalled(self):
+        # A DPU image may come with OVS-DOCA installed offline and no
+        # archive configured, which is fine when the charm installs nothing.
+        ovn_charm.ch_core.hookenv.config()['install-doca'] = False
+        ovn_charm.ch_core.hookenv.config()['doca-url'] = ''
+        self.target = ovn_charm.BaseOVNChassisCharm()
+        self.patch_target('doca_packages_available', return_value=False)
+        self.patch_object(ovn_charm.ch_core.host, 'service_running',
+                          return_value=False)
+        self.assertEqual(self.target.custom_assess_status_last_check(),
+                         (None, None))
+
     def test_doca_packages_changing(self):
         self.patch_object(ovn_charm.ch_fetch, 'filter_installed_packages',
                           return_value=['doca-networking'])

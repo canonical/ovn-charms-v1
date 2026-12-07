@@ -1133,13 +1133,16 @@ class BaseOVNChassisCharm(charms_openstack.charm.OpenStackCharm):
             ])
             return 'blocked', status_msg
 
-        if (self.options.enable_doca and not self.options.doca_url and
+        # Only a unit the charm installs the packages on needs the archive.
+        # One using an OVS-DOCA that came with its image, as a DPU does, may
+        # have had it installed offline with no archive configured at all.
+        if (self.options.install_doca and not self.options.doca_url and
                 not self.doca_packages_available()):
             # The operator is expected to have configured the archive when
             # they left doca-url unset, so say when they have not.
             return ('blocked',
-                    '{} is not available, set doca-url and install-doca or'
-                    'install the DOCA host repository package on this unit.'
+                    '{} is not available, set doca-url or install the DOCA '
+                    'host repository package on this unit.'
                     .format(DOCA_METAPACKAGE))
 
         # The PMD threads are not necessarily on pmd-cpu-set, so check what
