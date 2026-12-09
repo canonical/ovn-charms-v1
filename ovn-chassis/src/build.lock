@@ -260,7 +260,7 @@
       "package": "charmhelpers",
       "url": "git+https://github.com/juju/charm-helpers.git",
       "branch": "stable/zed",
-      "version": "ee21759f9e3a9c641bfe08b8fe6dc5a6d0101565",
+      "version": "9cbad5c761dd25bb429c810f77f80ccdd8180948",
       "vcs": "git"
     },
     {
